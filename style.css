@@ -908,3 +908,61 @@ h1,h2,h3,.h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 @media (prefers-reduced-motion:reduce){.promo,.promo-box{transition:none}}
 .promo-box{position:relative}
 @media (max-width:640px){.promo-body{position:static}.promo-x{top:12px;right:12px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18)}}
+
+/* =====================================================================
+   TYPOGRAPHY SYSTEM (site-wide, final layer)
+   One scale for every page, same fonts as the Haisha Inn site:
+   Cormorant Garamond for headings, Jost for everything else.
+   ===================================================================== */
+:root{
+  --fs-label:12.5px;                      /* kickers, small caps labels */
+  --fs-sm:15px;                           /* card and description text */
+  --fs-base:17px;                         /* body text */
+  --fs-lead:clamp(18px,1.45vw,20px);      /* intro paragraphs */
+  --fs-h3:clamp(22px,1.9vw,26px);         /* card titles */
+  --fs-h2:clamp(34px,4.2vw,56px);         /* section titles */
+  --fs-h1:clamp(42px,6vw,84px);           /* page titles */
+}
+body{font-size:var(--fs-base);line-height:1.7;font-weight:400}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+h1 em,h2 em,h3 em,.h2 em{font-style:italic;font-weight:500}
+.h2{font-size:var(--fs-h2);line-height:1.08}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:1}
+.phero h1{font-size:var(--fs-h1);line-height:1.02;max-width:18ch}
+h3,.usp h3,.card h3{font-size:var(--fs-h3);line-height:1.2}
+.room h3{font-size:clamp(26px,2.4vw,32px)}
+.tm h3{font-size:clamp(21px,1.8vw,24px)}
+.lead{font-size:var(--fs-lead);line-height:1.65}
+.split-copy p{font-size:var(--fs-base);line-height:1.75}
+.split-copy p.big{font-family:var(--display);font-size:clamp(21px,2vw,26px);font-weight:500;line-height:1.4}
+.usp p,.card p,.room p,.info-grid span,.ticks li,.tm blockquote{font-size:var(--fs-sm);line-height:1.65}
+.faq summary{font-size:clamp(20px,1.8vw,24px);font-weight:600}
+.faq p{font-size:var(--fs-sm);line-height:1.7}
+
+/* small labels: readable size, a little less letter-spacing */
+.kicker{font-size:var(--fs-label);font-weight:600;letter-spacing:.16em}
+.stat span,.info-grid small,.clist small{font-size:12px;font-weight:500;letter-spacing:.14em}
+.bbar label{font-size:11px;letter-spacing:.14em}
+@media (min-width:1141px){.nav a{font-size:12.5px;font-weight:500;letter-spacing:.12em}}
+.btn{font-size:13px;letter-spacing:.14em}
+.highlights li{font-size:15px}
+.perks{font-size:14px}
+
+/* ----- page headers: breadcrumbs and text always readable over the photo ----- */
+.phero::before{background:
+  linear-gradient(180deg,rgba(6,30,32,.55) 0%,rgba(6,30,32,.12) 32%,rgba(6,30,32,.30) 58%,rgba(6,30,32,.86) 100%),
+  linear-gradient(90deg,rgba(6,30,32,.55) 0%,rgba(6,30,32,.18) 55%,transparent 80%)}
+.phero h1{color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+.phero .lead{color:rgba(255,255,255,.94);text-shadow:0 1px 12px rgba(0,0,0,.45);max-width:56ch}
+.crumbs{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 16px;border-radius:999px;
+  background:rgba(6,30,32,.55);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font:500 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.crumbs a{color:rgba(255,255,255,.85);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.crumbs a:hover{color:#fff;border-bottom-color:#fff}
+[dir=rtl] .crumbs{align-self:flex-start}
+
+@media (max-width:640px){
+  :root{--fs-base:16.5px;--fs-sm:15px}
+  .phero h1{font-size:clamp(38px,11vw,54px)}
+  .crumbs{font-size:12px;padding:7px 14px}
+}

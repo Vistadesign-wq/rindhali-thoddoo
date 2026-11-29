@@ -9,7 +9,7 @@ Website for **Rindhali Thoddoo**, a brand-new guesthouse on Thoddoo island, Alif
 ## Editing
 - Contact details (WhatsApp, phone, email, Instagram, Facebook): top of `site.js`
 - Translations: `i18n.js` (one line per phrase)
-- Photos: `assets/` (add `assets/thoddoo-aerial.jpg` to show the aerial photo on the Thoddoo page)
+- Photos: `assets/` (`p01`–`p30` are the guesthouse's own photos; `thoddoo-*.jpg` are island photos)
 
 ## Logo files
 The logo is the client's shell-and-palm mark, redrawn as clean vector artwork ("Rindhali" in Great Vibes, "THODDOO" in Oswald, both converted to outlines so they look the same everywhere).
@@ -18,3 +18,9 @@ The logo is the client's shell-and-palm mark, redrawn as clean vector artwork ("
 - `logo-stacked-white.svg`, `logo-white.svg` – white lettering for dark backgrounds
 - `logo-mark.svg` – shell only (favicon, profile pictures); `apple-touch-icon.png` – phone home-screen icon
 - Colours: shell `#C5CDD7`, lines `#7C7F83`, lettering `#141414`
+
+## Homepage video
+`assets/hero-thoddoo.mp4` (1080p, desktop) and `assets/hero-thoddoo-720.mp4` (phones) are a 10-second seamless loop of slow drone-style moves over three Thoddoo aerial photos, with `assets/hero-thoddoo-poster.jpg` as the still shown while it loads (and for visitors who turn off motion). To use real drone footage later, replace these two MP4 files with the same names.
+
+## Island photo credits
+The `assets/thoddoo-*.jpg` photos are of Thoddoo and come from Unsplash under the Unsplash License (free for commercial use, no attribution required; credited on the Thoddoo page anyway): Adam Juman (@jumanjiphotos), Aaim Zameer (@aimview, `thoddoo-farm-lane`) and SnapSaga (@catauggie, `thoddoo-boat-sunset`).

@@ -48,7 +48,14 @@ document.documentElement.classList.add('js');
     [22,'Spacious family room','rooms'],[23,'Family room with TV','rooms'],[24,'Deluxe double with TV','rooms'],
     [25,'Deluxe double room','rooms'],[26,'Rindhali lit up at night','exterior'],[27,'Three floors of balconies','exterior'],
     [28,'King room ready for arrival','rooms'],[29,'Rindhali from the street','exterior'],[30,'Sandbank day trip','island']
-  ].map(function(p){ return {src:P(p[0]), cap:p[1], cat:p[2]}; });
+  ].map(function(p){ return {src:P(p[0]), cap:p[1], cat:p[2]}; }).concat([
+    /* Thoddoo island photos (Unsplash License: Adam Juman, Aaim Zameer, SnapSaga) */
+    ['thoddoo-aerial','Thoddoo island from the air'],['thoddoo-beach-aerial','Palm-fringed beach and lagoon'],['thoddoo-turtle','Snorkelling with a green turtle'],
+    ['thoddoo-farms','Farm fields and palm lanes'],['thoddoo-lagoon','White sand and shallow reef'],['thoddoo-palm-path','Palm-lined island lane'],
+    ['thoddoo-sunset-beach','Sunset Beach from above'],['thoddoo-farm-lane','Cycling lane through the farms'],['thoddoo-lagoon-beach','Crystal-clear lagoon'],
+    ['thoddoo-beach-walk','A walk on the white sand'],['thoddoo-palm-sunset','Thoddoo sunset'],['thoddoo-boat-sunset','Evening on the beach'],
+    ['thoddoo-speedboat','Arriving by speedboat']
+  ].map(function(p){ return {src:'assets/' + p[0] + '.jpg', cap:p[1], cat:'island'}; }));
 
   /* ----- guest testimonials: genuine reviews from Booking.com, Instagram and Facebook -----
      Fields: score, title, text, name, flag, country, traveller, stay, source, translated-from */
@@ -269,9 +276,12 @@ document.documentElement.classList.add('js');
   /* ----- pause / play controls for moving content ----- */
   var pauseBtn = function(label){ var b = document.createElement('button'); b.type = 'button'; b.className = 'pp'; b.setAttribute('aria-pressed','false'); b.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/><path class="i-play" d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span>' + T('Pause') + '</span>'; b.setAttribute('aria-label', label); return b; };
   var heroDots = $('.dots');
+  /* homepage aerial video: show the still poster only for visitors who prefer reduced motion */
+  var heroVid = $('.hero-vid');
+  if (heroVid && reduce) { heroVid.removeAttribute('autoplay'); heroVid.pause(); }
   if (heroDots && slides.length) {
     var hp = pauseBtn('Pause slideshow'); heroDots.parentNode.insertBefore(hp, heroDots.nextSibling);
-    hp.addEventListener('click', function(){ var p = hp.getAttribute('aria-pressed') !== 'true'; hp.setAttribute('aria-pressed', p); $('span', hp).textContent = T(p ? 'Play' : 'Pause'); document.body.classList.toggle('hero-paused', p); window.RT_heroPaused = p; });
+    hp.addEventListener('click', function(){ var p = hp.getAttribute('aria-pressed') !== 'true'; hp.setAttribute('aria-pressed', p); $('span', hp).textContent = T(p ? 'Play' : 'Pause'); document.body.classList.toggle('hero-paused', p); window.RT_heroPaused = p; if (heroVid) { if (p) heroVid.pause(); else { var pl = heroVid.play(); if (pl && pl.catch) pl.catch(function(){}); } } });
   }
   var tmFoot = $('.tm-foot');
   if (tmFoot) {

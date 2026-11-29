@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="logo-mark.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/hero-thoddoo-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap">
@@ -95,10 +96,14 @@
 <main id="main" tabindex="-1">
 <section class="hero" aria-label="Welcome">
   <div class="slides">
-    <div class="slide on" data-usp="Rated 9.3 “Wonderful” by our guests, with a perfect 10 for staff, comfort and location."><img src="assets/p13.jpg" alt="Front of Rindhali Thoddoo guesthouse with its name sign above the entrance" fetchpriority="high" decoding="async"></div>
-    <div class="slide" data-usp="Brand-new rooms with huge private balconies, king beds and rain showers."><img src="assets/p02.jpg" alt="Wide view of a spacious room with balcony doors, sofa and beds"></div>
-    <div class="slide" data-usp="Sandbank picnics, snorkelling with turtles and dolphin cruises, arranged by our team."><img src="assets/p30.jpg" alt="Guests on a white sandbank in the turquoise lagoon near Thoddoo"></div>
-    <div class="slide" data-usp="Two bikini beaches close by: one just a 2-minute walk away, and Thoddoo’s main beach 11 minutes on foot."><img src="assets/p09.jpg" alt="Palm tree over the white sand of Thoddoo beach"></div>
+    <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="assets/hero-thoddoo-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source src="assets/hero-thoddoo.mp4" type="video/mp4" media="(min-width: 901px)">
+      <source src="assets/hero-thoddoo-720.mp4" type="video/mp4">
+    </video>
+    <div class="slide on" data-usp="Rated 9.3 “Wonderful” by our guests, with a perfect 10 for staff, comfort and location."></div>
+    <div class="slide" data-usp="Brand-new rooms with huge private balconies, king beds and rain showers."></div>
+    <div class="slide" data-usp="Sandbank picnics, snorkelling with turtles and dolphin cruises, arranged by our team."></div>
+    <div class="slide" data-usp="Two bikini beaches close by: one just a 2-minute walk away, and Thoddoo’s main beach 11 minutes on foot."></div>
   </div>
   <div class="hero-c">
     <span class="pill rv">Brand-new guesthouse · Thoddoo, Maldives</span>
@@ -229,7 +234,7 @@
   <div class="wrap">
     <div class="head split rv">
       <div><span class="kicker">Gallery</span><h2 class="h2">A look <em>inside</em></h2></div>
-      <a class="btn btn-ghost" href="gallery.html">All 30 photos</a>
+      <a class="btn btn-ghost" href="gallery.html">All 43 photos</a>
     </div>
     <div class="strip rv">
       <a href="gallery.html"><img loading="lazy" src="assets/p11.jpg" alt="Rindhali Thoddoo facade and balconies"></a>
@@ -242,7 +247,7 @@
 </section>
 
 <section class="band cta">
-  <img loading="lazy" src="assets/p09.jpg" alt="">
+  <img loading="lazy" src="assets/thoddoo-beach-aerial.jpg" alt="">
   <div class="wrap rv">
     <span class="kicker">Book direct</span>
     <h2>Your Thoddoo escape <em>starts here</em></h2>

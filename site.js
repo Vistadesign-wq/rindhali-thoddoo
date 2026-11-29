@@ -307,6 +307,40 @@ document.documentElement.classList.add('js');
     vbs.forEach(function(v){ vio.observe(v); });
   }
 
+  /* ----- "book direct" window: once per visit, 2.5 s after the page opens, not on Contact or Privacy ----- */
+  var promoSeen = false;
+  try { promoSeen = sessionStorage.getItem('rindhali-promo') === '1'; } catch(e){}
+  if (!promoSeen && page !== 'contact' && page !== 'privacy') {
+    var promo = document.createElement('div');
+    promo.className = 'promo'; promo.hidden = true;
+    promo.innerHTML =
+      '<div class="promo-box" role="dialog" aria-modal="true" aria-labelledby="promoTitle">' +
+        '<div class="promo-img"><img src="assets/thoddoo-beach-walk.jpg" alt="White sand and turquoise lagoon on Thoddoo seen from above"></div>' +
+        '<div class="promo-body">' +
+          '<button type="button" class="promo-x" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
+          '<svg class="promo-logo" aria-hidden="true"><use href="#logo"/></svg>' +
+          '<h2 id="promoTitle">Book direct for a <em>better rate</em></h2>' +
+          '<p>Book directly with us on WhatsApp and get a better rate than on booking sites. Same room, better price.</p>' +
+          '<a class="btn promo-wa" href="' + LINKS.whatsapp + '?text=' + encodeURIComponent('Hello Rindhali Thoddoo! I would like to book direct.') + '" target="_blank" rel="noopener">Book on WhatsApp</a>' +
+          '<button type="button" class="promo-later">Maybe later</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(promo);
+    var lastFocus = null;
+    var promoEsc = function(e){ if (e.key === 'Escape') promoClose(); };
+    var promoClose = function(){ promo.classList.remove('on'); document.removeEventListener('keydown', promoEsc); setTimeout(function(){ promo.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }, 350); try { sessionStorage.setItem('rindhali-promo', '1'); } catch(e){} };
+    $('.promo-x', promo).addEventListener('click', promoClose);
+    $('.promo-later', promo).addEventListener('click', promoClose);
+    $('.promo-wa', promo).addEventListener('click', promoClose);
+    promo.addEventListener('click', function(e){ if (e.target === promo) promoClose(); });
+    setTimeout(function(){
+      if (window.RT_applyLang && window.RT_lang) window.RT_applyLang(window.RT_lang(), false);
+      lastFocus = document.activeElement; promo.hidden = false;
+      requestAnimationFrame(function(){ promo.classList.add('on'); $('.promo-x', promo).focus(); });
+      document.addEventListener('keydown', promoEsc);
+    }, 2500);
+  }
+
   /* ----- optional aerial photo of Thoddoo (assets/thoddoo-aerial.jpg) ----- */
   $$('img[data-optional]').forEach(function(img){
     var fb = function(){ if (img.dataset.fallback && img.getAttribute('src') !== img.dataset.fallback) img.src = img.dataset.fallback; };

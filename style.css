@@ -886,3 +886,25 @@ h1,h2,h3,.h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .vband .kicker::before{background:#E9CF9F}
 .vband .row{display:flex;flex-wrap:wrap;gap:12px}
 .vband-credit{left:20px;right:auto}
+
+/* ===== "Book direct" window (opens once per visit) ===== */
+.promo{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,30,32,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}
+.promo[hidden]{display:none}
+.promo.on{opacity:1}
+.promo-box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(780px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#FBF7F0;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.35);transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.promo.on .promo-box{transform:none}
+.promo-img img{width:100%;height:100%;min-height:400px;object-fit:cover}
+.promo-body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:52px 40px 36px}
+.promo-logo{width:62px;height:50px}
+.promo-body h2{font:400 clamp(32px,3.6vw,42px)/1.12 var(--display);color:#0B3B3C}
+.promo-body h2 em{color:#006D77}
+.promo-body p{font-size:15.5px;line-height:1.7;color:#3E4847;max-width:330px}
+.promo-wa{width:100%;max-width:330px;justify-content:center;background:#006D77;color:#fff;border-color:#006D77}
+.promo-wa:hover{background:#0B3B3C;border-color:#0B3B3C;color:#fff}
+.promo-later{border:0;background:none;color:#5C6664;font:400 14px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px}
+.promo-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border:1px solid rgba(22,62,64,.25);border-radius:50%;background:#fff;color:#0B3B3C;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.promo-x:hover{border-color:#006D77;color:#006D77}
+@media (max-width:640px){.promo-box{grid-template-columns:1fr;max-height:calc(100svh - 40px);overflow:auto}.promo-img img{min-height:0;height:190px}.promo-body{padding:30px 22px 24px;gap:12px}.promo-logo{display:none}}
+@media (prefers-reduced-motion:reduce){.promo,.promo-box{transition:none}}
+.promo-box{position:relative}
+@media (max-width:640px){.promo-body{position:static}.promo-x{top:12px;right:12px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.18)}}

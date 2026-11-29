@@ -27,3 +27,7 @@ The `assets/thoddoo-*.jpg` photos are of Thoddoo and come from Unsplash under th
 
 ## Water-activities video
 `assets/marine-life.mp4` (1080p) and `assets/marine-life-720.mp4` (phones) are a 10-second seamless loop of 60 fps underwater clips played at half speed. It appears in the "Under the water" section on the Home and Thoddoo pages, and only loads and plays while that section is on screen. The clips come from Pexels under the Pexels License (free for commercial use, no attribution required): Dii Holidays (snorkeller with manta), JUN HO LEE (turtle, reef fish) and Vikas Patel (manta, Maldives). Apart from the Maldives manta, the clips are general Indian Ocean marine life, not filmed at Thoddoo, so the section is captioned "Marine life of the Maldives and Indian Ocean".
+
+## "Book direct" window and app install
+- A "Book direct for a better rate" window opens 2.5 seconds after a visitor arrives, once per visit (not on Contact or Privacy). Its WhatsApp button uses the number set at the top of `site.js`. The code is the block marked `"book direct" window` in `site.js`.
+- `site.webmanifest` with `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` lets phones offer "Install Rindhali Thoddoo" so guests can add the site to their home screen like an app.

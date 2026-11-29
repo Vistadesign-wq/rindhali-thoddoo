@@ -966,3 +966,13 @@ h3,.usp h3,.card h3{font-size:var(--fs-h3);line-height:1.2}
   .phero h1{font-size:clamp(38px,11vw,54px)}
   .crumbs{font-size:12px;padding:7px 14px}
 }
+
+/* ----- front page polish: no decorative dots, clear text over the video ----- */
+.pill::before,.kicker::before,.hero .kicker::before,.cta .kicker::before,.vband .kicker::before{display:none}
+.pill{gap:0;padding:9px 22px;font-size:12px;font-weight:500;letter-spacing:.16em;line-height:1.5;text-align:center;color:#fff;background:rgba(6,30,32,.35);border-color:rgba(255,255,255,.4)}
+.kicker{gap:0;padding:7px 15px}
+.slides::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(6,30,32,.5),rgba(6,30,32,.12) 75%)}
+.hero h1{text-shadow:0 2px 26px rgba(0,0,0,.32)}
+.usp-rot{color:#fff;opacity:1;font-size:clamp(17px,1.6vw,20px);line-height:1.6;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+@media (max-width:640px){.pill{font-size:11px;letter-spacing:.1em;padding:8px 16px}.usp-rot{font-size:17px}}
+.ticker .dot{display:none}

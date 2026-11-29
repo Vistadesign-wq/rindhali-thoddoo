@@ -6,18 +6,18 @@
   --sand:#9A6D33; --sand-2:#B8894D; --lagoon:#3E9C96; --lagoon-d:#1F6B68;
   --teal:#163E40; --teal-2:#0F2C2E; --tint:16,34,35;
   --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --body:'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gutter:max(20px, env(safe-area-inset-left,0px));
   --r:14px;
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--snow);font-family:var(--body);font-size:16px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--snow);font-family:var(--body);font-size:16.5px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;margin:0;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
 h1 em,h2 em,h3 em{font-style:italic;color:var(--sand-2)}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px}
 [hidden]{display:none!important}
@@ -896,7 +896,7 @@ h1,h2,h3,.h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .promo-img img{width:100%;height:100%;min-height:400px;object-fit:cover}
 .promo-body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:52px 40px 36px}
 .promo-logo{width:62px;height:50px}
-.promo-body h2{font:400 clamp(32px,3.6vw,42px)/1.12 var(--display);color:#0B3B3C}
+.promo-body h2{font:italic 500 clamp(32px,3.6vw,42px)/1.12 var(--display);color:#0B3B3C}
 .promo-body h2 em{color:#006D77}
 .promo-body p{font-size:15.5px;line-height:1.7;color:#3E4847;max-width:330px}
 .promo-wa{width:100%;max-width:330px;justify-content:center;background:#006D77;color:#fff;border-color:#006D77}

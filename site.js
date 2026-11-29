@@ -3,9 +3,9 @@ document.documentElement.classList.add('js');
 (function(){
   /* ===== EDIT YOUR CONTACT DETAILS HERE ===== */
   var CONTACT = {
-    whatsapp: '9607980388',            // country code, no + or spaces
-    phone:    '+960 798 0388',         // shown on the page
-    viber:    '9607980388',            // country code, no + or spaces
+    whatsapp: '9609977744',            // country code, no + or spaces
+    phone:    '+960 997 7744',         // shown on the page
+    viber:    '9609977744',            // country code, no + or spaces
     email:    '[reservations@rindhali.com]', // booking requests are sent here (replace the [ ] placeholder)
     instagram:'rindhali_thoddoo',      // instagram.com/rindhali_thoddoo
     facebook: '61582447710947'         // facebook.com/61582447710947 (Rindhali Thoddoo page)

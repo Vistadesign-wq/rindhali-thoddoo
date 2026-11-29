@@ -391,7 +391,6 @@ h1 em,h2 em,h3 em{color:var(--sand)}
 .logo-t b{color:var(--teal)}
 .site-f{background:#0F2C2E}
 .site-f .logo-t b{color:#fff}
-.site-f .logo-svg{--lg-edge:#D8B57E}
 .btn-light{background:var(--teal);color:#fff}.btn-light:hover{background:#1F5254}
 .btn-ghost{border-color:var(--line-2);color:var(--snow);background:transparent}.btn-ghost:hover{border-color:var(--teal);background:transparent;color:var(--teal)}
 .hero .btn-ghost:hover,.cta .btn-ghost:hover,.phero .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
@@ -431,10 +430,15 @@ h1 em,h2 em,h3 em{color:var(--sand)}
 .ticks li::before{background:radial-gradient(circle,var(--sand) 0 3px,transparent 4px),rgba(154,109,51,.12)}
 .site-f .social a:hover{background:#E9CF9F;color:#0F2C2E;border-color:#E9CF9F}
 ::selection{background:#E9DCC5;color:#132A2B}
-.logo-svg{width:46px;height:52px;flex-shrink:0;transition:transform .3s}
+/* brand logo: shell mark + "Rindhali / THODDOO" wordmark (logo.svg, logo-stacked.svg for print) */
+.logo{gap:10px}
+.logo-svg{width:58px;height:46px;flex-shrink:0;transition:transform .3s}
 .logo:hover .logo-svg{transform:translateY(-2px)}
-.site-f .logo-svg{width:50px;height:56px}
-@media (max-width:480px){.logo-svg{width:38px;height:44px}}
+.logo-word{height:44px;width:111px;flex-shrink:0;color:#141414}
+.site-f .logo-svg{width:66px;height:53px}
+.site-f .logo-word{height:50px;width:126px;color:#fff}
+@media (max-width:1140px){.site-h .logo{margin-right:auto}}
+@media (max-width:480px){.logo-svg{width:46px;height:37px}.logo-word{height:36px;width:91px}}
 /* ===== Testimonial slider ===== */
 .tm-sum{display:flex;align-items:center;gap:14px;margin-top:4px}
 .tm-sum b{font-family:var(--display);font-weight:500;font-size:34px;line-height:1;color:#fff;background:var(--teal);border-radius:10px 10px 10px 2px;padding:8px 12px}
@@ -826,7 +830,7 @@ h1,h2,h3,.h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 
 /* footer: same logo as header, contact lines with inline icons, social row */
 .ft-logo{display:inline-flex;align-items:center;gap:12px}
-.site-f .ft-logo .logo-svg{width:50px;height:56px}
+.site-f .ft-logo .logo-svg{width:66px;height:53px}
 .ft-contact{display:grid;gap:10px}
 .fc-line{display:inline-flex;align-items:center;gap:8px}
 .fc-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;flex-shrink:0;text-decoration:none}

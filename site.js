@@ -300,6 +300,13 @@ document.documentElement.classList.add('js');
       .catch(function(){});
   }
 
+  /* ----- marine video bands: load and play only while on screen, never for reduced motion ----- */
+  var vbs = $$('.vband-vid');
+  if (vbs.length && !reduce && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) { var pl = v.play(); if (pl && pl.catch) pl.catch(function(){}); } else v.pause(); }); }, {threshold:0.25});
+    vbs.forEach(function(v){ vio.observe(v); });
+  }
+
   /* ----- optional aerial photo of Thoddoo (assets/thoddoo-aerial.jpg) ----- */
   $$('img[data-optional]').forEach(function(img){
     var fb = function(){ if (img.dataset.fallback && img.getAttribute('src') !== img.dataset.fallback) img.src = img.dataset.fallback; };

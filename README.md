@@ -24,3 +24,6 @@ The logo is the client's shell-and-palm mark, redrawn as clean vector artwork ("
 
 ## Island photo credits
 The `assets/thoddoo-*.jpg` photos are of Thoddoo and come from Unsplash under the Unsplash License (free for commercial use, no attribution required; credited on the Thoddoo page anyway): Adam Juman (@jumanjiphotos), Aaim Zameer (@aimview, `thoddoo-farm-lane`) and SnapSaga (@catauggie, `thoddoo-boat-sunset`).
+
+## Water-activities video
+`assets/marine-life.mp4` (1080p) and `assets/marine-life-720.mp4` (phones) are a 10-second seamless loop of 60 fps underwater clips played at half speed. It appears in the "Under the water" section on the Home and Thoddoo pages, and only loads and plays while that section is on screen. The clips come from Pexels under the Pexels License (free for commercial use, no attribution required): Dii Holidays (snorkeller with manta), JUN HO LEE (turtle, reef fish) and Vikas Patel (manta, Maldives). Apart from the Maldives manta, the clips are general Indian Ocean marine life, not filmed at Thoddoo, so the section is captioned "Marine life of the Maldives and Indian Ocean".
